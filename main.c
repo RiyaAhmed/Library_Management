@@ -31,7 +31,23 @@ void addBooks(struct Books *books,int *bookCount){
     printf("Books added Succesfully!\n\n");
   }
 }
-void searchBooks();
+void searchBooks(struct Books *books,int *bookCount){
+   bool isFound = false;
+   char bookName[100];
+   printf("Enter the book name to search: ");
+   scanf(" %99[^\n]",bookName):
+      for(int i=0;i<bookCount;i++){
+        if(strcmp(bookName,book[i].bookName) == 0){
+           isFound = true;
+           printf("Book Found!\n");
+           printf("Author: %s, Year: %d\n",book[i].authorName,books[i].publishYear);
+           break;
+        }
+   }
+   if (!isFound){
+      printf("Book Not Found.\n");
+   }
+}
 void changeStatus();
 void checkAvailibility();
 void deleteBooks();
